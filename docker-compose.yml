@@ -1,0 +1,75 @@
+
+services:
+
+  # MySQL Database
+  db:
+    image: mysql:8.4
+    container_name: incidentops-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: incidentops
+
+    volumes:
+      - incidentops-mysql-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+    networks:
+      - incidentops-network
+
+
+  # Node.js Backend
+  backend:
+    build: ./backend
+    container_name: incidentops-backend
+    restart: unless-stopped
+
+    environment:
+      PORT: 5000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DB_NAME: incidentops
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - incidentops-network
+
+
+  # React Frontend with Nginx
+  frontend:
+    build: ./frontend
+    container_name: incidentops-frontend
+    restart: unless-stopped
+
+    ports:
+      - "8081:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - incidentops-network
+
+
+# Persistent database storage
+volumes:
+  incidentops-mysql-data:
+    external: true
+
+
+# Internal Docker network
+networks:
+  incidentops-network:
+    driver: bridge
