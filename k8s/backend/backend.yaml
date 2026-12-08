@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: kubernetes-gitops-platform-backend:latest
+          image: ghcr.io/manipaluniversitymentor257-star/kubernetes-gitops-platform-backend:c8fd0e4be79e981c5c03b1c0a7031192cdee5029
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000

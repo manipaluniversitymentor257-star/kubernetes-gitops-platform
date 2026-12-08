@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: incidentops-frontend:k8s-v2
+          image: ghcr.io/manipaluniversitymentor257-star/kubernetes-gitops-platform-frontend:c8fd0e4be79e981c5c03b1c0a7031192cdee5029
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
