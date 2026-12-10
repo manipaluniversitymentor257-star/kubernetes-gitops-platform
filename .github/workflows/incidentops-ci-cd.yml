@@ -55,6 +55,35 @@ jobs:
           push: true
           tags: ghcr.io/${{ env.OWNER }}/kubernetes-gitops-platform-frontend:${{ env.IMAGE_TAG }}
 
+
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/${{ env.OWNER }}/kubernetes-gitops-platform-backend:${{ env.IMAGE_TAG }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan frontend image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/${{ env.OWNER }}/kubernetes-gitops-platform-frontend:${{ env.IMAGE_TAG }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+
+
       - name: Update Kubernetes image tags
         run: |
           sed -i "s|image: kubernetes-gitops-platform-backend:latest|image: ghcr.io/${OWNER}/kubernetes-gitops-platform-backend:${IMAGE_TAG}|" k8s/backend/backend.yaml
