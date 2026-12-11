@@ -4,21 +4,18 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
-# Copy dependency files
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci
 
-# Copy application source
 COPY . .
-
-# Build production application
 RUN npm run build
 
 
 # Stage 2: Serve using Nginx
 FROM nginx:alpine
+
+# Upgrade Alpine packages to patched versions
+RUN apk update && apk upgrade --no-cache
 
 # Copy React production files
 COPY --from=build /app/dist /usr/share/nginx/html
