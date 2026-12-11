@@ -1,24 +1,28 @@
 
-# Use an official Node.js image
+# Use official Node.js image
 FROM node:24-alpine
 
-# Set the working directory inside the container
 WORKDIR /app
 
-# Copy dependency files first
+# Copy dependency files
 COPY package*.json ./
 
 # Install production dependencies
 RUN npm ci --omit=dev
 
-# Copy the application source code
+# Remove npm from the runtime image.
+# The application only needs Node.js to run.
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    /usr/local/bin/npm \
+    /usr/local/bin/npx
+
+# Copy application source
 COPY --chown=node:node . .
 
-# Run as a non-root user
+# Run as non-root user
 USER node
 
-# Expose the backend port
 EXPOSE 5000
 
-# Start the application
-CMD ["npm", "start"]
+# Start application directly with Node.js
+CMD ["node", "server.js"]
