@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/manipaluniversitymentor257-star/kubernetes-gitops-platform-frontend:c8fd0e4be79e981c5c03b1c0a7031192cdee5029
+          image: ghcr.io/manipaluniversitymentor257-star/kubernetes-gitops-platform-frontend:7aa3d0fd740daf8af7a1bc32974292fcf77e3ccf
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
