@@ -89,9 +89,9 @@ jobs:
 
       - name: Update Kubernetes image tags
         run: |
-          sed -i -E "s|(^[[:space:]]*image: ).*/kubernetes-gitops-platform-backend:[^[:space:]]+|\1ghcr.io/${OWNER}/kubernetes-gitops-platform-backend:${IMAGE_TAG}|" k8s/backend/backend.yaml
+          sed -i -E "s|image: ghcr.io/[^/]+/kubernetes-gitops-platform-backend:[^[:space:]]+|image: ghcr.io/${OWNER}/kubernetes-gitops-platform-backend:${IMAGE_TAG}|" k8s/backend/backend.yaml
 
-          sed -i -E "s|(^[[:space:]]*image: ).*/kubernetes-gitops-platform-frontend:[^[:space:]]+|\1ghcr.io/${OWNER}/kubernetes-gitops-platform-frontend:${IMAGE_TAG}|" k8s/frontend/frontend.yaml
+          sed -i -E "s|image: ghcr.io/[^/]+/kubernetes-gitops-platform-frontend:[^[:space:]]+|image: ghcr.io/${OWNER}/kubernetes-gitops-platform-frontend:${IMAGE_TAG}|" k8s/frontend/frontend.yaml
 
       
       
